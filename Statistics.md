@@ -87,8 +87,8 @@ Media by critic score.
 
 **/stats/library**
 Return format:
-
-`<MediaContainer size="4" version="1.1.105">
+`
+<MediaContainer size="4" version="1.1.105">
 <Section title="Movies" mediaSize="10184502996959" totalItems="1546" playCount="823" playableItems="1544" type="movie" id="1" watchedItems="488">
 <Movie totalItems="1544">
 <lastViewed grandparentTitle="" username="some_user" lastViewedAt="1540135514" art="/library/metadata/12511/art" thumb="/library/metadata/12511/thumb" title="The Meg" userId="18995643" ratingKey="12511"/>
@@ -112,6 +112,7 @@ Return format:
 <Section title="Photos" mediaSize="732140" totalItems="4" playCount="0" playableItems="0" type="photo" id="4">
 <Photo totalItems="4"/>
 </Section>
-</MediaContainer>`
+</MediaContainer>
+`
 
 
