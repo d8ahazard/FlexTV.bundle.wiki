@@ -8,14 +8,21 @@ All requests require an X-Plex-Token header. Where applicable, statistics are fi
 All endpoints under stats/tag accept the following headers. All headers are optional:
 
 "Container-Start" - Where to begin selecting records from. Defaults to 0.
+
 "Container-Size" - How many tag records to return. Default is 25.
+
 "Type" - Filters records by meta type. See the Meta-types section for a list of possible values.
+
 "Section" - The library section name to filter results by.
+
 "Include-Meta" - Whether or not to include media records for each tag type. Defaults to false.
+
 "Meta-Size" - How many meta items to return per tag. If present, "Include-Meta" is assumed to be true. Default setting is to return all records per tag.
+
 
 ### Media Return values:
 Returned media items contain the following values - 
+```
     "title": title,
     "ratingKey": ratingkey,
     "added": added_at,
@@ -24,7 +31,7 @@ Returned media items contain the following values -
     "year": year,
     "section": library_section,
     "sectionId": lib_id
-
+```
 
 **/stats/tag**
 Returns tag-based statistics from all possible sections
@@ -76,12 +83,19 @@ Media by critic score.
 ### Accepts the following headers:
 
 "Type" - Filter by media type. Accepts "movie/episode/track".
+
 "Userid" - Filter by user ID.
+
 "Username" - Filter by user name.
+
 "Container-start" - Which record number to start with.
+
 "Container-Size" - How many records (per user) to return.
+
 "Device" - Filter results by device ID? 
+
 "Title" - Not sure what the thought was here, I don't think it's currently implemented...
+
 
 ## Library
 
