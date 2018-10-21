@@ -87,7 +87,7 @@ Media by critic score.
 
 **/stats/library**
 Return format:
-`
+```
 <MediaContainer size="4" version="1.1.105">
 <Section title="Movies" mediaSize="10184502996959" totalItems="1546" playCount="823" playableItems="1544" type="movie" id="1" watchedItems="488">
 <Movie totalItems="1544">
@@ -113,6 +113,6 @@ Return format:
 <Photo totalItems="4"/>
 </Section>
 </MediaContainer>
-`
+```
 
 
