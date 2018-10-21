@@ -1,3 +1,3 @@
-[Statistics Endpoints](Statistics Endpoints)
+[Statistics Endpoints](Statistics)
 
 Cast endpoints
