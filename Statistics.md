@@ -331,6 +331,7 @@ Media by critic score.
 ## Library
 
 **/stats/library**
+
 Return format:
 ```
 <MediaContainer size="4" version="1.1.105">
