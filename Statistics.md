@@ -19,13 +19,17 @@ All endpoints under stats/tag accept the following headers. All headers are opti
 
 "Meta-Size" - How many meta items to return per tag. If present, "Include-Meta" is assumed to be true. Default setting is to return all records per tag.
 
-**/stats/tag**
+### /stats/tag**
 Returns tag-based statistics from all possible sections
 
-### Return format:
 
-(All subtag endpoints return their various data in the same format as below)
+#### Return format:
+
+(All subsections of /stats/tag return the following format)
+
 ```
+    This XML file does not appear to have any style information associated with it. The document tree is shown below.
+
 <MediaContainer size="12" version="1.1.105">
 	<Mood size="2">
 		<Tag totalItems="147" trackCount="147" title="Defiant">
@@ -265,49 +269,50 @@ Returns tag-based statistics from all possible sections
 </MediaContainer>
 ```
 
+
 ## _Actual_ tag-based statistics:
-All endpoints below return their respective data, sorted by most populated.
 
-**/stats/tag/actor**
+### /stats/tag/actor
 
-**/stats/tag/director**
+### /stats/tag/director
 
-**/stats/tag/writer**
+### /stats/tag/writer
 
-**/stats/tag/genre**
+### /stats/tag/genre
 
-**/stats/tag/country**
+### /stats/tag/country
 
-**/stats/tag/mood**
+### /stats/tag/mood
 Mood is like genre, but for music.
 
-**/stats/tag/similar**
+### /stats/tag/similar
 Similar items. Not sure how useful, but it's there so...
 
-**/stats/tag/autotag**
+### /stats/tag/autotag
 Image tags.
 
-**/stats/tag/collection**
+### /stats/tag/collection
 Collection statistics.
 
 
 ## _Pseudo_ tag-based statistics:
 Statistics below are not technically tag-based, but generated on available values in the metadata_items table. These values may not be 100% accurate, as not all items in the table are fully tagged.
 
-**/stats/tag/year**
+### /stats/tag/year
 
-**/stats/tag/contentRating**
+###/stats/tag/contentRating
 Most populous media, sorted by Advisory rating.
 
-**/stats/tag/studio**
+### /stats/tag/studio
 
-**/stats/tag/score**
+### /stats/tag/score
 Media by critic score.
 
 
 ## Users:
 
-**/stats/user** - Returns media view statistics for all users. Note, you should probably filter this by the current user's user ID if they're not a "master user"
+### /stats/user 
+Returns media view statistics for all users. Note, you should probably filter this by the current user's user ID if they're not a "master user"
 
 ### Accepts the following headers:
 
@@ -328,9 +333,11 @@ Media by critic score.
 
 ## Library
 
-**/stats/library**
+### /stats/library
 
-### Return format:
+*This endpoint uses no headers*
+
+Return format:
 ```
 <MediaContainer size="4" version="1.1.105">
     <Section title="Movies" mediaSize="10184502996959" totalItems="1546" playCount="823" playableItems="1544" type="movie" id="1" watchedItems="488">
