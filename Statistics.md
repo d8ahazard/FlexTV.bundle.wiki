@@ -19,12 +19,13 @@ All endpoints under stats/tag accept the following headers. All headers are opti
 
 "Meta-Size" - How many meta items to return per tag. If present, "Include-Meta" is assumed to be true. Default setting is to return all records per tag.
 
+**/stats/tag**
+Returns tag-based statistics from all possible sections
 
-### Tag Return format (XML):
-Returned media items contain the following values - 
+### Return format:
+
+(All subtag endpoints return their various data in the same format as below)
 ```
-    This XML file does not appear to have any style information associated with it. The document tree is shown below.
-
 <MediaContainer size="12" version="1.1.105">
 	<Mood size="2">
 		<Tag totalItems="147" trackCount="147" title="Defiant">
@@ -264,9 +265,6 @@ Returned media items contain the following values -
 </MediaContainer>
 ```
 
-**/stats/tag**
-Returns tag-based statistics from all possible sections
-
 ## _Actual_ tag-based statistics:
 All endpoints below return their respective data, sorted by most populated.
 
@@ -332,7 +330,7 @@ Media by critic score.
 
 **/stats/library**
 
-Return format:
+### Return format:
 ```
 <MediaContainer size="4" version="1.1.105">
     <Section title="Movies" mediaSize="10184502996959" totalItems="1546" playCount="823" playableItems="1544" type="movie" id="1" watchedItems="488">
@@ -361,73 +359,4 @@ Return format:
 </MediaContainer>
 ```
 
-## /stats/library/growth
 
-Data related to library growth, returned in chronological order
-
-### Accepted headers:
-
-All headers below are optional
-
-"Interval" - Number of days' records to return. Can be used with a start or end date.
-
-"Start" - The start date to collect records from. Defaults to 1900-01-01.
-
-"End" - The end date to collect records from. Defaults to the current date/time.
-
-"Container-Size" - How many meta items to return?
-
-"Container-Start" - Record offset to start from
-
-"Type" - One of "movie/episode/track", used to filter for a specific meta type.
-
-Output format:
-```
-<MediaContainer size="3" version="1.1.105">
-	<Year totalAdded="865" movieCount="865" value="2016" size="1">...</Year>
-	<Year movieCount="392" episodeCount="680" value="2017" trackCount="972" totalAdded="10795" size="11">...</Year>
-	<Year movieCount="234" episodeCount="912" value="2018" trackCount="53" totalAdded="6600" size="10">
-		<Month movieCount="34" episodeCount="68" value="01" trackCount="13" totalAdded="115" size="25">
-			<Day totalAdded="4" movieCount="2" episodeCount="2" value="02">
-				<Added grandparentTitle="Inside No. 9" art="/library/metadata/793/art" thumb="/library/metadata/793/thumb" title="Zanzibar" addedAt="2018-01-02 17:52:48" grandparentGenre="Comedy|Drama" year="2018" ratingKey="793" parentGenre="791" parentId="792" type="episode"/>
-				<Added genres="Biography|Comedy" art="/library/metadata/6991/art" thumb="/library/metadata/6991/thumb" title="Battle of the Sexes" addedAt="2018-01-02 14:45:38" year="2017" ratingKey="6991" country="United Kingdom" type="movie"/>
-				<Added genres="Biography|Drama" art="/library/metadata/6992/art" thumb="/library/metadata/6992/thumb" title="Breathe" addedAt="2018-01-02 14:36:40" year="2017" ratingKey="6992" country="United Kingdom" type="movie"/>
-				<Added grandparentTitle="60 Days In" art="/library/metadata/465/art" thumb="/library/metadata/465/thumb" title="The Beginning of the End" addedAt="2018-01-02 01:52:16" grandparentGenre="Documentary|Reality" year="2018" ratingKey="465" parentGenre="463" parentId="464" type="episode"/>
-			</Day>
-			<Day totalAdded="2" episodeCount="2" value="03">...</Day>
-			<Day totalAdded="2" episodeCount="2" value="04">...</Day>
-			<Day totalAdded="11" movieCount="10" episodeCount="1" value="05">...</Day>
-			<Day totalAdded="3" movieCount="1" episodeCount="2" value="07">...</Day>
-			<Day totalAdded="2" movieCount="2" value="08">...</Day>
-			<Day totalAdded="4" movieCount="2" episodeCount="2" value="09">...</Day>
-			<Day totalAdded="4" movieCount="1" episodeCount="3" value="10">...</Day>
-			<Day totalAdded="3" episodeCount="3" value="11">...</Day>
-			<Day totalAdded="3" movieCount="1" episodeCount="2" value="12">...</Day>
-			<Day totalAdded="1" movieCount="1" value="13">...</Day>
-			<Day totalAdded="5" episodeCount="5" value="14">...</Day>
-			<Day totalAdded="5" movieCount="2" episodeCount="3" value="16">...</Day>
-			<Day totalAdded="3" episodeCount="3" value="17">...</Day>
-			<Day totalAdded="4" episodeCount="4" value="18">...</Day>
-			<Day totalAdded="15" episodeCount="15" value="19">...</Day>
-			<Day totalAdded="2" episodeCount="2" value="21">...</Day>
-			<Day totalAdded="5" movieCount="1" episodeCount="4" value="23">...</Day>
-			<Day totalAdded="2" episodeCount="2" value="24">...</Day>
-			<Day totalAdded="3" episodeCount="3" value="25">...</Day>
-			<Day totalAdded="3" movieCount="2" episodeCount="1" value="26">...</Day>
-			<Day totalAdded="1" movieCount="1" value="27">...</Day>
-			<Day totalAdded="3" movieCount="1" episodeCount="2" value="28">...</Day>
-			<Day totalAdded="5" movieCount="2" episodeCount="3" value="30">...</Day>
-			<Day trackCount="13" totalAdded="20" movieCount="5" episodeCount="2" value="31">...</Day>
-		</Month>
-		<Month totalAdded="178" movieCount="19" episodeCount="44" value="02" size="26">...</Month>
-		<Month movieCount="38" episodeCount="84" value="03" trackCount="40" totalAdded="340" size="30">...</Month>
-		<Month totalAdded="499" movieCount="26" episodeCount="133" value="04" size="27">...</Month>
-		<Month totalAdded="628" movieCount="21" episodeCount="108" value="05" size="29">...</Month>
-		<Month totalAdded="755" movieCount="12" episodeCount="115" value="06" size="24">...</Month>
-		<Month totalAdded="818" movieCount="10" episodeCount="53" value="07" size="24">...</Month>
-		<Month totalAdded="948" movieCount="53" episodeCount="77" value="08" size="27">...</Month>
-		<Month totalAdded="1120" movieCount="11" episodeCount="161" value="09" size="28">...</Month>
-		<Month totalAdded="1199" movieCount="10" episodeCount="69" value="10" size="18">...</Month>
-	</Year>
-</MediaContainer>
-```
