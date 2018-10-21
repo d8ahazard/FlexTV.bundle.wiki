@@ -3,33 +3,32 @@ This plugin provides numerous statistics under the /stats endpoint on your serve
 All requests require an X-Plex-Token header. Where applicable, statistics are filtered by the library sections available to the user.
 
 
-## TAGS:
+# TAGS:
 
-All endpoints under stats/tag accept the following headers. All headers are optional:
+_All endpoints under stats/tag accept the following headers._
 
-"Container-Start" - Where to begin selecting records from. Defaults to 0.
+All headers are optional.
 
-"Container-Size" - How many tag records to return. Default is 25.
+**Container-Start** - Where to begin selecting records from. Defaults to 0.
 
-"Type" - Filters records by meta type. See the Meta-types section for a list of possible values.
+**Container-Size** - How many tag records to return. Default is 25.
 
-"Section" - The library section name to filter results by.
+**Type** - Filters records by meta type. See the Meta-types section for a list of possible values.
 
-"Include-Meta" - Whether or not to include media records for each tag type. Defaults to false.
+**Section** - The library section name to filter results by.
 
-"Meta-Size" - How many meta items to return per tag. If present, "Include-Meta" is assumed to be true. Default setting is to return all records per tag.
+**Include-Meta** - Whether or not to include media records for each tag type. Defaults to false.
 
-### /stats/tag**
+**Meta-Size** - How many meta items to return per tag. If present, "Include-Meta" is assumed to be true. Default setting is to return all records per tag.
+
+### /stats/tag
 Returns tag-based statistics from all possible sections
 
 
-#### Return format:
+#### Tag Return format (XML):
 
-(All subsections of /stats/tag return the following format)
-
+(All sub-elements follow the below format)
 ```
-    This XML file does not appear to have any style information associated with it. The document tree is shown below.
-
 <MediaContainer size="12" version="1.1.105">
 	<Mood size="2">
 		<Tag totalItems="147" trackCount="147" title="Defiant">
@@ -271,6 +270,7 @@ Returns tag-based statistics from all possible sections
 
 
 ## _Actual_ tag-based statistics:
+All endpoints below return their respective data, sorted by most populated.
 
 ### /stats/tag/actor
 
@@ -298,46 +298,47 @@ Collection statistics.
 ## _Pseudo_ tag-based statistics:
 Statistics below are not technically tag-based, but generated on available values in the metadata_items table. These values may not be 100% accurate, as not all items in the table are fully tagged.
 
-### /stats/tag/year
+## /stats/tag/year
 
-###/stats/tag/contentRating
+## /stats/tag/contentRating
 Most populous media, sorted by Advisory rating.
 
-### /stats/tag/studio
+## /stats/tag/studio
 
-### /stats/tag/score
+## /stats/tag/score
 Media by critic score.
 
 
-## Users:
 
-### /stats/user 
+# Users:
+
+## /stats/user
 Returns media view statistics for all users. Note, you should probably filter this by the current user's user ID if they're not a "master user"
 
 ### Accepts the following headers:
 
-"Type" - Filter by media type. Accepts "movie/episode/track".
+**Type** - Filter by media type. Accepts "movie/episode/track".
 
-"Userid" - Filter by user ID.
+**Userid** - Filter by user ID.
 
-"Username" - Filter by user name.
+**Username** - Filter by user name.
 
-"Container-start" - Which record number to start with.
+**Container-start" - Which record number to start with.
 
-"Container-Size" - How many records (per user) to return.
+**Container-Size** - How many records (per user) to return.
 
-"Device" - Filter results by device ID? 
+**Device** - Filter results by device ID?
 
-"Title" - Not sure what the thought was here, I don't think it's currently implemented...
+**Title** - Not sure what the thought was here, I don't think it's currently implemented...
 
 
-## Library
+# Library
 
-### /stats/library
+## /stats/library
 
-*This endpoint uses no headers*
+Show general statistics about library size, sections, item counts.
 
-Return format:
+### Return format:
 ```
 <MediaContainer size="4" version="1.1.105">
     <Section title="Movies" mediaSize="10184502996959" totalItems="1546" playCount="823" playableItems="1544" type="movie" id="1" watchedItems="488">
@@ -366,4 +367,8 @@ Return format:
 </MediaContainer>
 ```
 
+
+## /stats/library/growth
+
+Fetch statistics about library growth over time.
 
