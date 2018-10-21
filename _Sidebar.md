@@ -2,10 +2,10 @@
 
 [Statistics Endpoints](Statistics)
 
-* [Tags](https://github.com/d8ahazard/FlexTV.bundle/wiki/Statistics#tags)
+* [Tags](https://github.com/d8ahazard/FlexTV.bundle/wiki/Stats#tags)
 
-* [User]
+* [User](https://github.com/d8ahazard/FlexTV.bundle/wiki/Stats#user)
 
-* [Library](https://github.com/d8ahazard/FlexTV.bundle/wiki/Statistics#library)
+* [Library](https://github.com/d8ahazard/FlexTV.bundle/wiki/Statis#library)
 
 Cast endpoints
